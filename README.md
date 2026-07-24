@@ -16,10 +16,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Vite will print the local URL in the terminal (e.g. `http://localhost:5173`). Open that URL in your browser.
 
 
-```
 
 ## Features
 
@@ -47,27 +46,6 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 | `useMemo` for filter/sort/paginate | Each step only recomputes when its own dependencies change |
 | `useCallback` for `rowRenderer` | Stable function reference prevents react-virtualized from remounting all rows on every state change |
 
-## State Shape
-
-```js
-{
-  rows: [...],          // 10,000 row array — source of truth
-  editingRowId: null,   // id of row currently being edited
-  draftValues: {},      // live copy of row being typed into
-  history: {},          // { rowId: originalRow } — for undo
-  unsavedIds: Set()     // row ids saved but not yet committed
-}
-```
-
-## Data Pipeline
-
-```
-rows (10,000)
-  ↓ filtered    — rows matching all active filter inputs
-  ↓ sorted      — filtered rows sorted by selected column asc/desc
-  ↓ paginated   — current page slice (e.g. rows 0–49 for page 0)
-  ↓ List        — react-virtualized renders only visible rows in viewport
-```
 
 ## Known Limitations
 
